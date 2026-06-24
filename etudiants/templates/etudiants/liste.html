@@ -1,0 +1,26 @@
+{%load static%}
+<h1>Liste des étudiants</h1>
+
+<a href="{% url 'ajouter' %}">Ajouter un étudiant</a>
+<link rel="stylesheet" href="{%static 'css\liste.css' %}"/>
+
+<table border="1">
+    <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for e in etudiants %}
+    <tr>
+        <td>{{ e.nom }}</td>
+        <td>{{ e.prenom }}</td>
+        <td>{{ e.email }}</td>
+        <td>
+            <a href="{% url 'modifier' e.id %}">Modifier</a>
+            <a href="{% url 'supprimer' e.id %}">Supprimer</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

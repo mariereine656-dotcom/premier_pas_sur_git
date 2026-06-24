@@ -1,0 +1,12 @@
+{%load static %}
+<h1>Formulaire Étudiant</h1>
+
+<link rel="stylesheet" href="{%static 'css\liste.css' %}"/>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+</form>
+
+<a href="{% url 'liste' %}">Retour</a>

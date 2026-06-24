@@ -1,0 +1,10 @@
+<h1>Suppression</h1>
+
+<p>Voulez-vous vraiment supprimer {{ etudiant.nom }} ?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Oui</button>
+</form>
+
+<a href="{% url 'liste' %}">Annuler</a>
